@@ -8,7 +8,8 @@
 import Config
 
 config :carrousel,
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime],
+  upload_auth_code: "123456"
 
 # Configures the endpoint
 config :carrousel, CarrouselWeb.Endpoint,

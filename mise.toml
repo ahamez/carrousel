@@ -1,0 +1,2 @@
+[tools]
+"ubi:tidewave-ai/mcp_proxy_rust" = { version = "latest", exe = "mcp-proxy" }

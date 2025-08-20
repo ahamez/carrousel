@@ -17,7 +17,7 @@ defmodule CarrouselWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets fonts images favicon.ico robots.txt uploads)
+  def static_paths, do: ~w(assets fonts images photos favicon.ico robots.txt)
 
   def router do
     quote do
@@ -87,6 +87,8 @@ defmodule CarrouselWeb do
 
       # HTML escaping functionality
       import Phoenix.HTML
+      # LiveView helpers (e.g., live_img_preview)
+      import Phoenix.LiveView.Helpers
       # Core UI components
       import CarrouselWeb.CoreComponents
 

@@ -8,8 +8,7 @@
 import Config
 
 config :carrousel,
-  generators: [timestamp_type: :utc_datetime],
-  upload_auth_code: "123456"
+  generators: [timestamp_type: :utc_datetime]
 
 # Configures the endpoint
 config :carrousel, CarrouselWeb.Endpoint,
@@ -20,16 +19,7 @@ config :carrousel, CarrouselWeb.Endpoint,
     layout: false
   ],
   pubsub_server: Carrousel.PubSub,
-  live_view: [signing_salt: "SVRsoO94"]
-
-# Configures the mailer
-#
-# By default it uses the "Local" adapter which stores the emails
-# locally. You can see the emails in your browser, at "/dev/mailbox".
-#
-# For production it's recommended to configure a different adapter
-# at the `config/runtime.exs`.
-config :carrousel, Carrousel.Mailer, adapter: Swoosh.Adapters.Local
+  live_view: [signing_salt: "c4QFo3gs"]
 
 # Configure esbuild (the version is required)
 config :esbuild,

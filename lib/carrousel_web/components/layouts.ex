@@ -10,5 +10,5 @@ defmodule CarrouselWeb.Layouts do
   """
   use CarrouselWeb, :html
 
-  embed_templates("layouts/*")
+  embed_templates "layouts/*"
 end

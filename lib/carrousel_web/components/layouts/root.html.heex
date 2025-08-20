@@ -12,6 +12,15 @@
     </script>
   </head>
   <body class="bg-white">
+    <%= if not Carrousel.PhotoStore.photos_dir_writable?() do %>
+      <div class="w-full bg-red-600 text-white text-sm px-4 py-2">
+        Photos directory is not writable: {Application.get_env(
+          :carrousel,
+          :photos_dir_path,
+          Carrousel.PhotoStore.photos_dir()
+        )}
+      </div>
+    <% end %>
     {@inner_content}
   </body>
 </html>

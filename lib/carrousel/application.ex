@@ -7,12 +7,18 @@ defmodule Carrousel.Application do
 
   @impl true
   def start(_type, _args) do
+    # FR-25: log if photos dir is not writable
+    _ = Carrousel.PhotoStore.verify_writable_log()
+
+    # Load access code at startup per SRS
+    access_code = System.get_env("CARROUSEL_ACCESS_CODE")
+    Application.put_env(:carrousel, :access_code, access_code)
+
     children = [
       CarrouselWeb.Telemetry,
-      {DNSCluster, query: Application.get_env(:carrousel, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Carrousel.PubSub},
-      # Start the Finch HTTP client for sending emails
-      {Finch, name: Carrousel.Finch},
+      Carrousel.PhotoIndex,
+      Carrousel.PhotoDirWatcher,
       # Start a worker by calling: Carrousel.Worker.start_link(arg)
       # {Carrousel.Worker, arg},
       # Start to serve requests, typically the last entry

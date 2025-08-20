@@ -2,23 +2,35 @@ defmodule CarrouselWeb.Router do
   use CarrouselWeb, :router
 
   pipeline :browser do
-    plug(:accepts, ["html"])
-    plug(:fetch_session)
-    plug(:fetch_live_flash)
-    plug(:put_root_layout, html: {CarrouselWeb.Layouts, :root})
-    plug(:protect_from_forgery)
-    plug(:put_secure_browser_headers)
+    plug :accepts, ["html"]
+    plug :fetch_session
+    plug :fetch_live_flash
+    plug :put_root_layout, html: {CarrouselWeb.Layouts, :root}
+    plug :protect_from_forgery
+    plug :put_secure_browser_headers
+  end
+
+  pipeline :auth do
+    plug CarrouselWeb.AuthPlug
   end
 
   pipeline :api do
-    plug(:accepts, ["json"])
+    plug :accepts, ["json"]
   end
 
   scope "/", CarrouselWeb do
-    pipe_through(:browser)
+    pipe_through :browser
 
-    live("/", PhotoCarouselLive)
-    live("/up", PhotoUploadLive)
+    get "/auth", AuthController, :new
+    post "/auth", AuthController, :create
+  end
+
+  scope "/", CarrouselWeb do
+    pipe_through [:browser, :auth]
+    live "/", CarrouselLive
+    # Serve photos from the configured directory via controller (auth-protected)
+    get "/photos/:name", PhotosController, :show
+    live "/admin", AdminLive
   end
 
   # Other scopes may use custom stacks.
@@ -26,7 +38,7 @@ defmodule CarrouselWeb.Router do
   #   pipe_through :api
   # end
 
-  # Enable LiveDashboard and Swoosh mailbox preview in development
+  # Enable LiveDashboard in development
   if Application.compile_env(:carrousel, :dev_routes) do
     # If you want to use the LiveDashboard in production, you should put
     # it behind authentication and allow only admins to access it.
@@ -36,10 +48,9 @@ defmodule CarrouselWeb.Router do
     import Phoenix.LiveDashboard.Router
 
     scope "/dev" do
-      pipe_through(:browser)
+      pipe_through [:browser, :auth]
 
-      live_dashboard("/dashboard", metrics: CarrouselWeb.Telemetry)
-      forward("/mailbox", Plug.Swoosh.MailboxPreview)
+      live_dashboard "/dashboard", metrics: CarrouselWeb.Telemetry
     end
   end
 end
